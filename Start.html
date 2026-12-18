@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RNA detection in mouse neurons | GSE166648</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:28px 22px;max-width:820px;font:17px/1.45 Arial,sans-serif;color:#172729}
+h1,h2,p{margin:0 0 12px}
+h1{font-size:1.75em;line-height:1.15}
+h2{font-size:1.32em}
+a,.source{color:#095952}
+.source{font-weight:bold;font-size:.91em;letter-spacing:.04em}
+form,section{margin-top:20px;border-top:2px solid #175e59;padding:18px 0 6px}
+fieldset{padding:0;border:none;margin:0 0 12px}
+legend,label{font-weight:bold}
+input,select,button{font:inherit;max-width:100%;accent-color:#095952}
+select,input[type=text]{padding:7px;border:1px solid #627879;border-radius:3px;background:white;color:#172729}
+input[type=file]{display:block;width:100%;margin:4px 0 14px}
+input[type=radio]{width:16px;height:16px;margin:0 5px 0 0}
+fieldset label{display:inline-block;margin:6px 24px 2px 0;font-weight:normal}
+button{padding:9px 18px;background:#095952;color:white;border:0;border-radius:4px;cursor:pointer;font-weight:bold}
+button:hover{background:#123d39}
+button:disabled{opacity:.6}
+#practice,#local{margin:8px 0 16px}
+#practice select,#gene{margin-left:8px;width:156px}
+#status:empty{display:none}
+#status{margin-top:12px;font-weight:bold}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid #c4cecc;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead,tr:first-child td{font-weight:bold}
+thead{background:#edf3f2}
+.small,footer{font-size:.91em;color:#394c4c}
+.note{margin:14px 0}
+footer{border-top:1px solid #bdc9c7;margin-top:24px;padding-top:14px}
+#save{background:white;border:1px solid #095952;color:#095952;margin-right:12px}
+@media print{body{padding:0;font-size:12pt}form,button,#status,footer a{display:none}.scroll{overflow:visible}section{break-inside:avoid}}
+</style>
+<script defer src="examples.js"></script>
+<script defer src="gene_index.js"></script>
+<script defer src="analysis.js"></script>
+</head>
+<body>
+<header>
+<p class="source">GSE166648 &nbsp; / &nbsp; Mouse dorsal vagal complex</p>
+<h1>RNA detection in mouse neurons</h1>
+<p>What percentage of neuronal nuclei contain detectable RNA for a gene?</p>
+</header>
+<noscript>Open this file in a browser with JavaScript enabled.</noscript>
+<form id="form">
+<fieldset><legend>Choose a data source</legend>
+<label><input type="radio" name="source" value="practice" checked>Worked example</label>
+<label><input type="radio" name="source" value="local">Use GEO files</label></fieldset>
+<div id="practice">
+<p>Explore four genes using saved results from the published study.</p>
+<label for="example">Gene</label>
+<select id="example"><option>Sstr5</option><option>Sstr2</option><option>Glp1r</option><option>Chat</option></select>
+</div>
+<div id="local" hidden>
+<p>Download both files below. Keep the .gz endings. Your files stay on this computer.</p>
+<label for="meta">1. Metadata</label> &nbsp; <a href="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE166nnn/GSE166648/suppl/GSE166648_snRNA_metadata.csv.gz">Download metadata</a>
+<input type="file" id="meta" accept=".gz">
+<label for="matrix">2. Normalized expression</label> &nbsp; <a href="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE166nnn/GSE166648/suppl/GSE166648_snRNA_normdata.csv.gz">Download expression (685 MB)</a>
+<input type="file" id="matrix" accept=".gz">
+<label for="gene">3. Gene</label><input type="text" value="Sstr5" id="gene" spellcheck="false" autocomplete="off">
+</div>
+<button id="run">Show results</button>
+<div role="status" id="status"></div>
+</form>
+<section id="result" hidden>
+<p class="source" id="origin"></p>
+<h2 id="headline"></h2>
+<p id="numbers"></p>
+<div class="scroll"><table aria-label="RNA detection in neuronal nuclei">
+<thead><tr><th>Group</th><th>Mice</th><th>Nuclei</th><th>Detected</th><th>Pooled %</th><th>Mouse mean %</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p class="small note"><b>Pooled</b> gives each nucleus equal weight. <b>Mouse mean</b> gives each mouse equal weight. The first row combines the three groups below it.</p>
+<p id="expression"></p>
+<p class="small">A value above zero counts as detected. A zero can mean that the experiment missed the RNA. These numbers alone cannot establish a treatment effect.</p>
+<button id="save">Save CSV</button><button id="print">Print results</button>
+</section>
+<footer>Ludwig et al. (2021) &nbsp; <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE166648">GEO study</a> &nbsp; · &nbsp; <a href="https://doi.org/10.1038/s42255-021-00363-1">Paper</a> &nbsp; · &nbsp; <a href="Transcriptomic_Analysis_SOP.pdf">Printable instructions</a></footer>
+</body>
+</html>

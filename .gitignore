@@ -1,0 +1,8 @@
+data/
+*.gz
+*.csv
+check_*.js
+__pycache__/
+.DS_Store
+.venv/
+.env
